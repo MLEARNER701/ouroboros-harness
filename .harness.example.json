@@ -1,0 +1,5 @@
+{
+  "_comment": "ouroboros-harness config — drop this in your project root (optional; all keys have defaults).",
+  "test_cmd": "npm test",
+  "src_glob": "\\.(js|mjs|ts|tsx)$"
+}

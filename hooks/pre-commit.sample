@@ -1,0 +1,29 @@
+#!/bin/sh
+# ouroboros-harness — pre-commit GREEN GATE
+# Installed by install.sh. Two gates:
+#   1. verify-fast: node --check on changed files + scoped tests. Red → commit blocked.
+#   2. verifier-receipt: live source staged with no fresh reviewer receipt → blocked.
+# Bypass one commit: git commit --no-verify
+# Disable receipt gate: HARNESS_VERIFIER_GATE=0
+
+if [ "${HARNESS_PRECOMMIT:-1}" = "0" ]; then exit 0; fi
+
+NODE_BIN=node
+command -v /opt/homebrew/bin/node >/dev/null 2>&1 && NODE_BIN=/opt/homebrew/bin/node
+
+# Gate 1 — fast verifier
+if [ -f scripts/dev/verify-fast.mjs ]; then
+  "$NODE_BIN" scripts/dev/verify-fast.mjs || {
+    echo ""
+    echo "✗ pre-commit blocked: verify-fast failed (fix, or: git commit --no-verify)"
+    exit 1
+  }
+fi
+
+# Gate 2 — verifier receipt (live src needs a fresh reviewer sign-off)
+if [ -f scripts/dev/verifier-receipt.mjs ]; then
+  "$NODE_BIN" scripts/dev/verifier-receipt.mjs check
+  exit $?
+fi
+
+exit 0

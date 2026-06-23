@@ -1,0 +1,12 @@
+{
+  "name": "ouroboros-harness",
+  "version": "0.1.0",
+  "description": "A closed, verifiable autonomous-coding loop for Claude Code: the verifier lives IN the loop. Red can't be committed by accident.",
+  "author": "minjun",
+  "license": "MIT",
+  "keywords": ["claude-code", "hooks", "subagents", "autonomous", "verifier", "spec-driven", "dev-loop"],
+  "commands": "./.claude/commands",
+  "agents": "./.claude/agents",
+  "skills": "./.claude/skills",
+  "hooks": "./.claude/settings.template.json"
+}
